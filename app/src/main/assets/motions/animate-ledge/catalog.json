@@ -1,0 +1,18 @@
+{
+  "sourcePackage": "channing.AniMate_0.14.3.0_x64",
+  "sourcePath": "animations/companion-idle-v1/",
+  "sourceManifestSha256": "6589c7a08ebbca5f0de69d61e2f02ccb229adbb6bd30273c211f5a2d5a3e8341",
+  "clips": [
+    {
+      "name": "sit 1",
+      "id": "sit_loop_sit_loop_upright_bench_12",
+      "file": "sit_loop_upright_bench_12.vrma",
+      "sourcePath": "sit/loop/sit_loop_upright_bench_12.vrma",
+      "pose": "sit",
+      "weights": {
+        "SEAT": 50
+      },
+      "sha256": "b843435fe4f6ec9949646ae1eac4acd308e4a1713545d624c799b68dd548e949"
+    }
+  ]
+}

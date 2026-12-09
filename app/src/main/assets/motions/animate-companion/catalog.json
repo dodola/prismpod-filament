@@ -1,0 +1,321 @@
+{
+  "sourcePackage": "channing.AniMate_0.14.3.0_x64",
+  "sourcePath": "animations/companion-idle-v1/",
+  "sourceManifestSha256": "6589c7a08ebbca5f0de69d61e2f02ccb229adbb6bd30273c211f5a2d5a3e8341",
+  "clips": [
+    {
+      "name": "肩颈放松",
+      "id": "stand_micro_stand_micro_shoulder_relax_01",
+      "file": "stand_micro_shoulder_relax_01.vrma",
+      "sourcePath": "stand/micro/stand_micro_shoulder_relax_01.vrma",
+      "pose": "stand",
+      "weights": {
+        "MICRO": 70
+      },
+      "sha256": "6586ab600974b7cbca5213902d23e45faa91bf4f6aed0e5a622f7fd01857dab4"
+    },
+    {
+      "name": "好奇查看手臂",
+      "id": "stand_micro_stand_micro_check_arms_02",
+      "file": "stand_micro_check_arms_02.vrma",
+      "sourcePath": "stand/micro/stand_micro_check_arms_02.vrma",
+      "pose": "stand",
+      "weights": {
+        "MICRO": 70
+      },
+      "sha256": "f7c9cf4304892283ad2c03c0adeaebe49cb3646b664ffd8233b9b9a841d183cd"
+    },
+    {
+      "name": "撒娇挥拳",
+      "id": "reaction_playful_stand_reaction_teasing_fist_01",
+      "file": "stand_reaction_teasing_fist_01.vrma",
+      "sourcePath": "reaction/playful/stand_reaction_teasing_fist_01.vrma",
+      "pose": "stand",
+      "weights": {
+        "BODY": 50,
+        "HEAD": 45
+      },
+      "sha256": "2678667532db751f13ccf911fe17d0240514fffd5ac9a0eebd5eb3360ddb3eaf"
+    },
+    {
+      "name": "撩发鞠躬礼",
+      "id": "reaction_greeting_stand_reaction_hair_bow_01",
+      "file": "stand_reaction_hair_bow_01.vrma",
+      "sourcePath": "reaction/greeting/stand_reaction_hair_bow_01.vrma",
+      "pose": "stand",
+      "weights": {
+        "BODY": 45
+      },
+      "sha256": "78195fb0eaf3ad6fe5a3fcf44b5fdf7699fb59e29e8472730542928cc49e4734"
+    },
+    {
+      "name": "向两侧打招呼",
+      "id": "reaction_greeting_stand_reaction_side_greeting_02",
+      "file": "stand_reaction_side_greeting_02.vrma",
+      "sourcePath": "reaction/greeting/stand_reaction_side_greeting_02.vrma",
+      "pose": "stand",
+      "weights": {
+        "BODY": 45
+      },
+      "sha256": "4c7476c3de00246d05f9c6c303585c6482f882d7ad79d5c0f58a0e51771fff29"
+    },
+    {
+      "name": "背手弯腰礼",
+      "id": "reaction_greeting_stand_reaction_backhand_bow_03",
+      "file": "stand_reaction_backhand_bow_03.vrma",
+      "sourcePath": "reaction/greeting/stand_reaction_backhand_bow_03.vrma",
+      "pose": "stand",
+      "weights": {
+        "BODY": 45
+      },
+      "sha256": "dffbd2c79207fe0f1d9cff94511838cea481ae7414ad6239570a89dbd6c549a0"
+    },
+    {
+      "name": "侧身回眸",
+      "id": "reaction_greeting_stand_reaction_turn_back_04",
+      "file": "stand_reaction_turn_back_04.vrma",
+      "sourcePath": "reaction/greeting/stand_reaction_turn_back_04.vrma",
+      "pose": "stand",
+      "weights": {
+        "BODY": 35
+      },
+      "sha256": "61646695f24527bbe820fdc61fa66c60617b945d399641a54a1936c803b2e790"
+    },
+    {
+      "name": "背手踢脚低头",
+      "id": "reaction_bored_stand_reaction_bored_kick_01",
+      "file": "stand_reaction_bored_kick_01.vrma",
+      "sourcePath": "reaction/bored/stand_reaction_bored_kick_01.vrma",
+      "pose": "stand",
+      "weights": {
+        "BODY": 45
+      },
+      "sha256": "4e8b11011506b09f02bc4e53411bac1d4c6765d2e94605f0320abc051d324082"
+    },
+    {
+      "name": "胸前翻动手掌",
+      "id": "stand_micro_stand_micro_flip_palms_10",
+      "file": "stand_micro_flip_palms_10.vrma",
+      "sourcePath": "stand/micro/stand_micro_flip_palms_10.vrma",
+      "pose": "stand",
+      "weights": {
+        "MICRO": 70
+      },
+      "sha256": "f0707b209338baa43534a29df8de6cb92bdfd59abe9128047d276fac9ad0acaf"
+    },
+    {
+      "name": "叉腰偷瞄右前方",
+      "id": "stand_micro_stand_micro_peek_right_11",
+      "file": "stand_micro_peek_right_11.vrma",
+      "sourcePath": "stand/micro/stand_micro_peek_right_11.vrma",
+      "pose": "stand",
+      "weights": {
+        "MICRO": 70
+      },
+      "sha256": "3c05b1743adda02f9e1f373fdc4944a3eb17603617f754692a75b49d419a246e"
+    },
+    {
+      "name": "低头四处寻找",
+      "id": "reaction_curious_stand_reaction_searching_01",
+      "file": "stand_reaction_searching_01.vrma",
+      "sourcePath": "reaction/curious/stand_reaction_searching_01.vrma",
+      "pose": "stand",
+      "weights": {
+        "BODY": 50
+      },
+      "sha256": "6d0b420b30857bc2e7e3cf2d3abef075fe91df588beed26aadaa337fa36ea0a7"
+    },
+    {
+      "name": "交替伸手翻动手背",
+      "id": "stand_micro_stand_micro_check_both_hands_12",
+      "file": "stand_micro_check_both_hands_12.vrma",
+      "sourcePath": "stand/micro/stand_micro_check_both_hands_12.vrma",
+      "pose": "stand",
+      "weights": {
+        "MICRO": 70
+      },
+      "sha256": "25cf567baefc64917c905d7f4b6415171f72ca15c5bba91f2637f02c2e8c95c5"
+    },
+    {
+      "name": "环顾后抬脚查看",
+      "id": "stand_micro_stand_micro_look_down_foot_13",
+      "file": "stand_micro_look_down_foot_13.vrma",
+      "sourcePath": "stand/micro/stand_micro_look_down_foot_13.vrma",
+      "pose": "stand",
+      "weights": {
+        "MICRO": 70
+      },
+      "sha256": "e1a8249ff30851a7e2e84ee02da2128844759fa21baec075372371ad2f7c599d"
+    },
+    {
+      "name": "交叉站姿换手看掌",
+      "id": "stand_micro_stand_micro_check_palms_05",
+      "file": "stand_micro_check_palms_05.vrma",
+      "sourcePath": "stand/micro/stand_micro_check_palms_05.vrma",
+      "pose": "stand",
+      "weights": {
+        "MICRO": 70
+      },
+      "sha256": "46ade51baf9a400884b3793614c72eb115b0a5b369b7e66cb23af50c18667d05"
+    },
+    {
+      "name": "交叉站姿托肘看手",
+      "id": "stand_micro_stand_micro_elbow_check_06",
+      "file": "stand_micro_elbow_check_06.vrma",
+      "sourcePath": "stand/micro/stand_micro_elbow_check_06.vrma",
+      "pose": "stand",
+      "weights": {
+        "MICRO": 70
+      },
+      "sha256": "09a473855cd492c861d8e35dee9ee23b2f20462ffe62d2f7253932dc2f05a37c"
+    },
+    {
+      "name": "连拍模特姿势",
+      "id": "reaction_posing_stand_reaction_photo_pose_01",
+      "file": "stand_reaction_photo_pose_01.vrma",
+      "sourcePath": "reaction/posing/stand_reaction_photo_pose_01.vrma",
+      "pose": "stand",
+      "weights": {
+        "BODY": 60
+      },
+      "sha256": "53ff54ad54f3f893f47c4ba05298bf66a6fdad1b6ba318d12fb9233745ddf1b9"
+    },
+    {
+      "name": "交叉站姿伸脚看脚背",
+      "id": "stand_micro_stand_micro_check_foot_07",
+      "file": "stand_micro_check_foot_07.vrma",
+      "sourcePath": "stand/micro/stand_micro_check_foot_07.vrma",
+      "pose": "stand",
+      "weights": {
+        "MICRO": 70
+      },
+      "sha256": "0f0651fa505adf149501c9db814b98dc86cfd9826244e8eccdceddd0408e0f20"
+    },
+    {
+      "name": "交叉站姿扭身看手背",
+      "id": "stand_micro_stand_micro_check_hand_back_08",
+      "file": "stand_micro_check_hand_back_08.vrma",
+      "sourcePath": "stand/micro/stand_micro_check_hand_back_08.vrma",
+      "pose": "stand",
+      "weights": {
+        "MICRO": 70
+      },
+      "sha256": "10564e924ceb0ca6e325084640a5fd4b5e7201adcc9e0c99b5a901be02e720a4"
+    },
+    {
+      "name": "交叉站姿左右张望",
+      "id": "stand_micro_stand_micro_dance_ready_09",
+      "file": "stand_micro_dance_ready_09.vrma",
+      "sourcePath": "stand/micro/stand_micro_dance_ready_09.vrma",
+      "pose": "stand",
+      "weights": {
+        "MICRO": 25
+      },
+      "sha256": "feb4ee001ea1c426eb69feb24e88d3230262d03c87788598cc70e7ff835c62f9"
+    },
+    {
+      "name": "扇风纳凉",
+      "id": "stand_micro_stand_micro_fan_warm_14",
+      "file": "stand_micro_fan_warm_14.vrma",
+      "sourcePath": "stand/micro/stand_micro_fan_warm_14.vrma",
+      "pose": "stand",
+      "weights": {
+        "MICRO": 60,
+        "BODY": 60
+      },
+      "sha256": "32a57c6997f1cddc63e5a22d773f1d46cec92a07f8030814e6f2eeed6de0c903"
+    },
+    {
+      "name": "开心手舞足蹈",
+      "id": "reaction_happy_stand_reaction_happy_01_02",
+      "file": "stand_reaction_happy_01_02.vrma",
+      "sourcePath": "reaction/happy/stand_reaction_happy_01_02.vrma",
+      "pose": "stand",
+      "weights": {
+        "BODY": 70,
+        "HEAD": 70
+      },
+      "sha256": "abcc070a4429d245a13cb7ecbd11832950f7f4e20474d085316b5ef27bc1023d"
+    },
+    {
+      "name": "捂嘴笑弯腰",
+      "id": "reaction_happy_stand_reaction_laughing_02",
+      "file": "stand_reaction_laughing_02.vrma",
+      "sourcePath": "reaction/happy/stand_reaction_laughing_02.vrma",
+      "pose": "stand",
+      "weights": {
+        "BODY": 70,
+        "HEAD": 70
+      },
+      "sha256": "e72acf892fdbe481ffc64c0abc7f08c1163b96dbb2a19e34ca06257c344ab5f7"
+    },
+    {
+      "name": "害羞抱胸侧转",
+      "id": "reaction_shy_stand_reaction_shy_point_01",
+      "file": "stand_reaction_shy_point_01.vrma",
+      "sourcePath": "reaction/shy/stand_reaction_shy_point_01.vrma",
+      "pose": "stand",
+      "weights": {
+        "BODY": 70,
+        "HEAD": 75
+      },
+      "sha256": "f07c47d80e43a47946649684a00f03dab96b81a3c88bb13104f60d08f1e2728c"
+    },
+    {
+      "name": "PET POSE 4",
+      "id": "reaction_curious_stand_reaction_shade_look_02",
+      "file": "stand_reaction_shade_look_02.vrma",
+      "sourcePath": "reaction/curious/stand_reaction_shade_look_02.vrma",
+      "pose": "stand",
+      "weights": {
+        "BODY": 35
+      },
+      "sha256": "ce3c5d8d69d47a0042a6811cd3fe6215b5f7e29fb61d98106ebda798cdd77bbe"
+    },
+    {
+      "name": "抱胸交替踏步",
+      "id": "stand_micro_stand_micro_rhythmic_step_19",
+      "file": "stand_micro_rhythmic_step_19.vrma",
+      "sourcePath": "stand/micro/stand_micro_rhythmic_step_19.vrma",
+      "pose": "stand",
+      "weights": {
+        "MICRO": 20,
+        "BODY": 20
+      },
+      "sha256": "7a50addc2d0b52cc151203c51f3e7a182221bbd45333d70a0a8de3bbe821a7c0"
+    },
+    {
+      "name": "鞠躬挥手打招呼",
+      "id": "reaction_greeting_stand_reaction_bow_wave_05",
+      "file": "stand_reaction_bow_wave_05.vrma",
+      "sourcePath": "reaction/greeting/stand_reaction_bow_wave_05.vrma",
+      "pose": "stand",
+      "weights": {
+        "BODY": 70
+      },
+      "sha256": "08cdaa1195fdcbe90c83e2ee2b1c87d46a63af5337b3601c18db6629927f6959"
+    },
+    {
+      "name": "望天后轻微下蹲",
+      "id": "stand_micro_stand_micro_look_sky_crouch_16",
+      "file": "stand_micro_look_sky_crouch_16.vrma",
+      "sourcePath": "stand/micro/stand_micro_look_sky_crouch_16.vrma",
+      "pose": "stand",
+      "weights": {
+        "MICRO": 50
+      },
+      "sha256": "cdd4379c1edcace1716236bbb2d6ba7bf8fdda3190fc82af729f1e40ca1a80c7"
+    },
+    {
+      "name": "头顶热情挥手",
+      "id": "reaction_greeting_stand_reaction_big_wave_06",
+      "file": "stand_reaction_big_wave_06.vrma",
+      "sourcePath": "reaction/greeting/stand_reaction_big_wave_06.vrma",
+      "pose": "stand",
+      "weights": {
+        "BODY": 70
+      },
+      "sha256": "0d9416f9c6327eaf0f423cf73013d27dd9d525437ff2bf746ea1cc548e03b2c4"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+
+android {
+    namespace 'com.prismpod.filament'
+    compileSdk 36
+    ndkVersion '27.2.12479018'
+
+    externalNativeBuild {
+        cmake {
+            path file('src/main/cpp/CMakeLists.txt')
+            version '3.22.1'
+        }
+    }
+
+    defaultConfig {
+        applicationId 'com.prismpod.filament'
+        minSdk 26
+        targetSdk 35
+        versionCode 28
+        versionName '2.11.9'
+
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+        externalNativeBuild {
+            cmake { arguments '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON' }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    androidResources {
+        noCompress += ['glb', 'vrm', 'filamat', 'ktx', 'ktx2', 'tflite']
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        version = '3.13'
+        pip {
+            install 'edge-tts==7.4.2'
+            install 'aiohttp==3.14.5'
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.google.android.filament:filament-android:1.75.1'
+    implementation 'com.google.android.filament:gltfio-android:1.75.1'
+    implementation 'com.google.mediapipe:tasks-vision:1.2.3'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.2.0'
+    implementation files('libs/sherpa-onnx-1.12.39-arm64.aar')
+}

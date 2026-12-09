@@ -1,0 +1,280 @@
+material {
+    name : AvatarStudio,
+    shadingModel : unlit,
+    blending : opaque,
+    doubleSided : true,
+    flipUV : false,
+    requires : [uv0, tangents, color],
+    variables : [ studioLight ],
+    parameters : [
+        { type : sampler2d, name : baseColorMap },
+        { type : sampler2d, name : normalMap },
+        { type : float4, name : baseColorFactor },
+        { type : float3, name : emissiveFactor },
+        { type : float, name : metallicFactor },
+        { type : float, name : roughnessFactor },
+        { type : float, name : normalScale },
+        { type : float, name : aoStrength },
+        { type : float, name : ribbonReflectance },
+        { type : float, name : fiberVisibility },
+        { type : float4, name : diffuseResponse }
+    ]
+}
+
+vertex {
+#if defined(STUDIO_FIBER)
+    vec4 studioEmitter(highp vec3 offset, vec3 emitterFacing, vec3 viewDir) {
+        highp float distance2 = max(dot(offset, offset), 0.001);
+        vec3 light = offset * inversesqrt(distance2);
+        return vec4(normalize(light + viewDir), max(-dot(light, emitterFacing), 0.0) / (distance2 + 0.20));
+    }
+
+    // Each light may approach a different side of the head as the character turns.
+    vec2 panelAccess(vec2 ambient, vec2 panels, vec2 alignment) {
+        vec2 access = ambient + 0.962 * (alignment.x * (panels.x - ambient)
+                + alignment.y * (panels.y - ambient));
+        return clamp(access, 0.025, 1.0);
+    }
+#if !defined(STUDIO_NORMAL_MAP)
+    vec4 studioLobe(vec4 emitter, vec3 n, vec3 t, vec3 v, vec2 nv, vec2 access, out vec2 diffuse) {
+        float nh = dot(n, emitter.xyz);
+        float vh = saturate(dot(v, emitter.xyz));
+        float nl = 2.0 * vh * nh - dot(n, v);
+        vec2 signedLight = vec2(nl, -nl);
+        vec2 atten = emitter.w * access;
+        diffuse = atten * max(signedLight + 0.04, vec2(0.0));
+        vec2 horizon = clamp((signedLight + 0.16) / (0.22 + nv + max(signedLight, vec2(0.0))), 0.0, 2.0);
+        float f = 1.0 - vh;
+        float f2 = f * f;
+        vec2 gloss = atten * horizon * smoothstep(0.0, 0.20, vec2(nh, -nh)) * (1.0 + 19.0 * f2 * f2 * f);
+        return vec4(nh, dot(t, emitter.xyz), gloss);
+    }
+#endif
+#endif
+    void materialVertex(inout MaterialVertexInputs material) {
+#if defined(STUDIO_FIBER)
+        highp vec3 p = (getUserWorldFromWorldMatrix() * material.worldPosition).xyz;
+        vec3 v = normalize(getWorldCameraPosition() - material.worldPosition.xyz);
+        float roomSize = getMaterialGlobal0().w;
+        float window = step(0.001, roomSize);
+        vec3 keyPos = mix(vec3(-0.95, 2.52, 1.05), roomSize * vec3(-0.45, 2.57, 0.73), window);
+        vec3 edgePos = mix(vec3(0.96, 2.08, -0.75), roomSize * vec3(0.67, 2.02, -0.54), window);
+        vec3 fillPos = mix(vec3(-0.32, 1.96, 3.36), roomSize * vec3(0.10, 1.69, 3.07), window);
+        vec4 key = studioEmitter(keyPos - p, mix(vec3(0.0, -1.0, 0.0), vec3(0.0, -0.9992, -0.0408), window), v);
+        vec4 edge = studioEmitter(edgePos - p,
+                mix(vec3(-0.688, -0.416, 0.595), vec3(-0.620, -0.505, 0.601), window), v);
+        float area = roomSize * roomSize;
+        key.w *= mix(1.0, area * (102.0 / 183.0), window);
+        edge.w *= mix(1.0, area * (11.0 / 19.0), window);
+        vec3 fill = fillPos - p;
+        float d2 = max(dot(fill, fill), 0.001);
+        fill *= inversesqrt(d2);
+        vec3 n = normalize(material.worldNormal);
+        float nl = dot(n, fill);
+        vec3 fillAxis = mix(vec3(-0.064, 0.186, 0.980), vec3(0.033, 0.104, 0.994), window);
+        float intensity = max(dot(fill, fillAxis), 0.0) * mix(1.0, area * (54.0 / 68.0), window) / (d2 + 0.20);
+        vec2 fillLight = max(vec2(nl, -nl) + 0.04, vec2(0.0)) * intensity;
+        vec4 transfer = mix(vec4(1.0), material.color, materialParams.fiberVisibility);
+        material.color = mix(material.color, vec4(1.0), materialParams.fiberVisibility);
+        vec4 head = getMaterialGlobal3();
+        vec2 ambient = mix(vec2(1.0), 0.208 + 0.792 * transfer.rg, head.w);
+        vec4 alignment = getMaterialGlobal2();
+        vec2 keyAccess = panelAccess(transfer.rg, transfer.ba, alignment.xy);
+        vec2 edgeAccess = panelAccess(transfer.rg, transfer.ba, alignment.zw);
+#if defined(STUDIO_NORMAL_MAP)
+        material.studioKey = key;
+        material.studioEdge = edge;
+        material.studioLight = vec4(fillLight, ambient);
+        material.studioBack = vec4(keyAccess, edgeAccess);
+#else
+        vec3 up = dot(head.xyz, head.xyz) > 0.5 ? head.xyz : vec3(0.0, 1.0, 0.0);
+        vec3 t = cross(up, n);
+        t *= inversesqrt(max(dot(t, t), 0.002));
+        float facing = dot(n, v);
+        vec2 nv = max(vec2(facing, -facing), vec2(0.001));
+        vec2 keyDiffuse, edgeDiffuse;
+        material.studioKey = studioLobe(key, n, t, v, nv, keyAccess, keyDiffuse);
+        material.studioEdge = studioLobe(edge, n, t, v, nv, edgeAccess, edgeDiffuse);
+        vec2 room = ambient * (0.765 + 1.367 * max(vec2(n.y, -n.y), vec2(0.0)));
+        vec2 front = 2.373 * fillLight * ambient;
+        vec2 grazing = 1.0 - nv;
+        vec2 reflected = ambient * ambient * (0.0419 + 0.0671 * grazing * grazing * grazing);
+        vec3 warm = mix(vec3(1.0, 0.90, 0.80), vec3(1.0, 0.927, 0.852), window) * 11.71;
+        vec3 cool = mix(vec3(0.84, 0.914, 1.0), vec3(0.80, 0.909, 1.0), window) * 0.10;
+        vec3 roomTint = vec3(0.91, 0.93, 1.0);
+        vec3 fillTint = mix(vec3(0.89, 0.945, 1.0), vec3(0.956, 0.982, 1.0), window);
+        material.studioLight = vec4(roomTint * room.x + warm * keyDiffuse.x
+                + cool * edgeDiffuse.x + fillTint * front.x, reflected.x);
+        material.studioBack = vec4(roomTint * room.y + warm * keyDiffuse.y
+                + cool * edgeDiffuse.y + fillTint * front.y, reflected.y);
+#endif
+#elif !defined(STUDIO_NORMAL_MAP) && !defined(STUDIO_RIBBON)
+        vec3 normal = normalize(material.worldNormal);
+        material.studioLight = vec4(dot(normal, getMaterialGlobal0().xyz),
+                dot(normal, getMaterialGlobal1().xyz), normal.x, normal.y);
+#endif
+    }
+}
+
+fragment {
+#if defined(STUDIO_FIBER)
+#if defined(STUDIO_NORMAL_MAP)
+    // First component is diffuse, second is the anisotropic reflection of a finite emitter.
+    vec2 fiberEmitter(vec4 emitter, vec3 n, vec3 t, vec3 v, float nv, vec2 slope) {
+        float nh = dot(n, emitter.xyz);
+        float th = dot(t, emitter.xyz);
+        float vh = saturate(dot(v, emitter.xyz));
+        float nl = 2.0 * vh * nh - nv;
+        float d = max(1.0, 1.0 + slope.y * (1.0 - nh * nh) + (slope.x - slope.y) * th * th);
+        float f = 1.0 - vh;
+        float f2 = f * f;
+        float visibility = clamp((nl + 0.16) / (0.22 + nv + max(0.0, nl)), 0.0, 2.0);
+        float gloss = visibility * smoothstep(0.0, 0.2, nh) * (1.0 + 19.0 * f2 * f2 * f) / (d * d);
+        return emitter.w * vec2(max(0.0, nl + 0.04), gloss);
+    }
+#else
+    float fiberReflection(vec4 emitter, vec2 slope) {
+        float d = max(1.0, 1.0 + slope.y * (1.0 - emitter.x * emitter.x)
+                         + (slope.x - slope.y) * emitter.y * emitter.y);
+        return (gl_FrontFacing ? emitter.z : emitter.w) / (d * d);
+    }
+#endif
+
+    vec3 fiberDisplayColor(vec3 radiance) {
+        // The same neutral toe and white shoulder as the offline studio. It preserves
+        // the pigment in shaded layers and rolls white clips and specular peaks together.
+        float low = min(radiance.r, min(radiance.g, radiance.b));
+        vec3 color = radiance - (low < 0.08 ? low - 6.25 * low * low : 0.04);
+        float peak = max(color.r, max(color.g, color.b));
+        if (peak > 0.76) {
+            float mapped = 1.0 - 0.0576 / (peak - 0.52);
+            float desaturation = 1.0 - 1.0 / (1.0 + 0.15 * (peak - mapped));
+            color = mix(color * (mapped / peak), vec3(mapped), desaturation);
+        }
+        return color;
+    }
+#endif
+    void material(inout MaterialInputs material) {
+        vec2 uv = getUV0();
+#if defined(STUDIO_NORMAL_MAP)
+        vec3 detail = texture(materialParams_normalMap, uv).xyz * 2.0 - 1.0;
+        material.normal = vec3(detail.xy * materialParams.normalScale, detail.z);
+#elif defined(STUDIO_RIBBON)
+        material.normal = vec3(0.0, 0.0, 1.0);
+#endif
+        prepareMaterial(material);
+        vec4 albedo = texture(materialParams_baseColorMap, uv) * materialParams.baseColorFactor * getColor();
+#if defined(STUDIO_FIBER)
+        vec3 room = vec3(0.91, 0.93, 1.0);
+        float window = step(0.001, getMaterialGlobal0().w);
+        vec3 warm = mix(vec3(1.0, 0.90, 0.80), vec3(1.0, 0.927, 0.852), window);
+        vec3 cool = mix(vec3(0.84, 0.914, 1.0), vec3(0.80, 0.909, 1.0), window);
+        vec2 keySlope = vec2(7.64, 23.37);
+        vec2 edgeSlope = vec2(6.59, 4.16);
+#if defined(STUDIO_NORMAL_MAP)
+        vec3 normal = getWorldNormalVector();
+        vec3 v = getWorldViewVector();
+        vec3 t = getWorldTangentFrame()[0];
+        t = normalize(t - normal * dot(t, normal));
+        float nv = max(dot(v, normal), 0.001);
+        vec2 access = gl_FrontFacing ? variable_studioBack.xz : variable_studioBack.yw;
+        vec2 key = access.x * fiberEmitter(variable_studioKey, normal, t, v, nv, keySlope);
+        vec2 strip = access.y * fiberEmitter(variable_studioEdge, normal, t, v, nv, edgeSlope);
+        vec2 fill = gl_FrontFacing ? variable_studioLight.xz : variable_studioLight.yw;
+        vec3 irradiance = fill.y * (room * (0.765 + 1.367 * max(normal.y, 0.0))
+                + mix(vec3(0.89, 0.945, 1.0), vec3(0.956, 0.982, 1.0), window) * (2.373 * fill.x))
+                + warm * (11.71 * key.x) + cool * (0.10 * strip.x);
+        float grazing = 1.0 - nv;
+        vec3 reflected = room * fill.y * fill.y * (0.0419 + 0.0671 * grazing * grazing * grazing);
+        vec2 gloss = vec2(key.y, strip.y);
+#else
+        vec4 light = gl_FrontFacing ? variable_studioLight : variable_studioBack;
+        vec3 irradiance = light.rgb;
+        vec3 reflected = room * light.w;
+        vec2 gloss = vec2(fiberReflection(variable_studioKey, keySlope), fiberReflection(variable_studioEdge, edgeSlope));
+#endif
+        vec3 color = fiberDisplayColor(albedo.rgb * irradiance + reflected + warm * (5.221 * gloss.x)
+                + cool * (0.686 * gloss.y) + materialParams.emissiveFactor);
+#else
+#if defined(STUDIO_NORMAL_MAP) || defined(STUDIO_RIBBON)
+        vec3 normal = getWorldNormalVector();
+        vec4 lighting = vec4(dot(normal, getMaterialGlobal0().xyz),
+                dot(normal, getMaterialGlobal1().xyz), normal.x, normal.y);
+#else
+        vec4 lighting = variable_studioLight * (gl_FrontFacing ? 1.0 : -1.0);
+#endif
+        float direct = saturate(lighting.x * 0.76 + 0.24);
+        float diffuse = mix(direct, 0.48, materialParams.diffuseResponse.a);
+        float roughness = clamp(materialParams.roughnessFactor, 0.32, 1.0);
+        float brass = 0.0;
+        float sheen = 0.018;
+#if defined(STUDIO_BLOUSE)
+        // Miku's teal satin tie occupies the top-right island of her blouse atlas.
+        float satin = (uv.x > 0.41 && uv.y < 0.17)
+                ? smoothstep(0.012, 0.050, albedo.g - albedo.r) : 0.0;
+        roughness = mix(roughness, 0.36, satin);
+        sheen = mix(0.005, 0.065, satin);
+        albedo.rgb *= mix(vec3(1.15, 1.15, 1.105), vec3(1.08, 1.15, 1.13), satin);
+#elif defined(STUDIO_WARDROBE)
+        // Shoe and brass islands in Raki's shared wardrobe atlas, in authored UV0.
+        float textile = 1.0 - smoothstep(0.045, 0.16, max(albedo.r, max(albedo.g, albedo.b)));
+        if (uv.x > 0.873 && uv.y > 0.063 && uv.y < 0.127) {
+            textile = 0.0;
+            roughness = 0.30;
+            sheen = 0.060;
+        }
+        if (uv.x < 0.49 && uv.y < 0.18) {
+            brass = smoothstep(0.004, 0.025, albedo.g - albedo.b)
+                    * smoothstep(0.005, 0.032, albedo.r - albedo.g);
+            roughness = mix(roughness, 0.33, brass);
+        }
+        // With H = normalize(L + V), N.V = length(L + V) * N.H - N.L.
+        float grazing = 1.0 - saturate(getMaterialGlobal1().w * lighting.y - lighting.x);
+        float clothSheen = textile * (1.0 - brass) * (0.010 + 0.050 * direct + 0.016 * grazing * grazing)
+                * (0.65 + 0.35 * saturate(lighting.y));
+#endif
+        float facing = saturate(lighting.y);
+        float facing2 = facing * facing;
+#if defined(STUDIO_RIBBON)
+        vec3 halfDir = normalize(getMaterialGlobal0().xyz + getWorldViewVector());
+        float across = dot(normalize(getWorldTangentFrame()[0]), halfDir);
+        float along = dot(normalize(getWorldTangentFrame()[1]), halfDir);
+        vec2 slope = vec2(across * across, along * along);
+        // Broad colored fiber scattering surrounds a narrower reflection of the softbox.
+        float broad = 1.0 / (1.0 + dot(slope, vec2(8.0, 0.55)));
+        float core = 1.0 / (1.0 + dot(slope, vec2(32.0, 0.15)));
+        float illuminated = smoothstep(0.0, 0.50, dot(normal, halfDir)) * (0.40 + 0.60 * direct);
+        vec3 fiberTint = vec3(0.055, 0.20, 0.23) + 0.56 * sqrt(max(albedo.rgb, vec3(0.0)));
+        vec3 ribbon = materialParams.ribbonReflectance * illuminated
+                * (fiberTint * broad * broad + vec3(0.76, 0.91, 0.84) * core * core);
+#endif
+        float facing4 = facing2 * facing2;
+        float facing8 = facing4 * facing4;
+        float lobe = mix(facing4, facing8 * facing8 * facing8, 1.0 - roughness);
+        float polish = 1.0 - roughness;
+        float gloss = (sheen + 0.30 * polish * polish + 0.15 * brass)
+                * lobe * (0.16 + 0.84 * direct);
+        vec3 highlight = mix(vec3(1.0, 0.93, 0.86), vec3(1.0, 0.72, 0.40), brass) * gloss;
+        float rightWall = lighting.z * 0.5 + 0.5;
+        float floorBounce = saturate(-lighting.w);
+        vec3 indirect = vec3(0.42, 0.44, 0.49)
+                + vec3(0.045, 0.07, 0.105) * rightWall
+                + vec3(0.18, 0.14, 0.10) * floorBounce
+                + vec3(0.16, 0.17, 0.20) * saturate(lighting.w);
+        vec3 color = albedo.rgb * materialParams.diffuseResponse.rgb * (indirect + vec3(0.89, 0.78, 0.67) * diffuse)
+                + highlight + materialParams.emissiveFactor;
+#if defined(STUDIO_RIBBON)
+        color += albedo.rgb * vec3(0.05, 0.11, 0.09) + ribbon;
+#elif defined(STUDIO_WARDROBE)
+        color += vec3(0.90, 0.78, 0.82) * clothSheen;
+#endif
+        // Two linear shoulder segments retain the gradients on pale skin and satin
+        // on the mobile sRGB swap chain, which has no full-screen tone mapper.
+        color -= 0.47 * max(color - 0.86, vec3(0.0)) + 0.45 * max(color - 1.05, vec3(0.0));
+#endif
+#if defined(BLEND_MODE_TRANSPARENT)
+        color *= albedo.a;
+#endif
+        material.baseColor = vec4(color, albedo.a);
+    }
+}

@@ -1,0 +1,113 @@
+material {
+    name : BoothShadow,
+    shadingModel : unlit,
+    requires : [color, tangents],
+    variables : [ shadowCoord, floorUv ],
+    parameters : [
+        { type : sampler2d, name : silhouette },
+        { type : sampler2d, name : floorLight },
+        { type : float2, name : floorScale },
+        { type : float, name : floorReady },
+        { type : float4, name : projectionU },
+        { type : float4, name : projectionV },
+        { type : float4, name : shadowBounds },
+        { type : float4[4], name : ambientVolumes },
+        { type : float, name : orbitRoom },
+        { type : float, name : heightRange },
+        { type : float, name : groundOcclusion },
+        { type : float, name : strength }
+    ]
+}
+
+vertex {
+    float obscuredHemisphere(highp vec3 world, vec3 normal, highp vec4 volume) {
+        highp vec3 ray = volume.xyz - world;
+        highp float distance2 = max(max(dot(ray, ray), volume.w), .001);
+        return volume.w / distance2 * saturate(dot(normal, ray) * inversesqrt(distance2));
+    }
+
+    void materialVertex(inout MaterialVertexInputs material) {
+        highp vec3 world = (getUserWorldFromWorldMatrix() * material.worldPosition).xyz;
+        material.floorUv.xy = world.xz * materialParams.floorScale + vec2(.5, .96 / 2.16);
+        highp vec2 roomYZ = world.yz * (2.16 * materialParams.floorScale.y);
+        float shadowByte = floor(material.color.a * 255.0 + 0.5);
+        float floorBit = step(128.0, shadowByte);
+        // The wall and floor meet along one ceramic cove. Carry the floor-edge
+        // irradiance up the lower wall, gradually handing it back to the wall caster.
+        float interior = 1.0 - smoothstep(1.025, 1.150, roomYZ.y);
+        float lowerWall = 1.0 - smoothstep(.15, 1.30, roomYZ.x);
+        float floorBlend = materialParams.floorReady * interior * max(floorBit, lowerWall);
+        material.floorUv.z = floorBlend;
+        material.color.a = (shadowByte - 128.0 * floorBit) / 127.0;
+        if (floorBit * materialParams.orbitRoom > 0.0) {
+            // When orbiting, the near wall is culled. Let ambient light into
+            // that exposed strip of floor while retaining the fixed cast shadow.
+            vec2 panel = getPosition().xz / vec2(1.75, 1.825);
+            vec2 rim = smoothstep(vec2(0.56), vec2(1.0), abs(panel));
+            vec2 opening = smoothstep(vec2(0.22), vec2(0.78),
+                    sign(panel) * getWorldFromViewMatrix()[2].xz);
+            float exposed = max(rim.x * opening.x, panel.y < 0.0 ? rim.y * opening.y : 0.0);
+            vec3 entrance = mix(vec3(0.925, 0.881, 0.825), vec3(0.850, 0.843, 0.840),
+                    saturate(0.5 * panel.x + 0.5));
+            float originalGreen = material.color.g;
+            material.color.rgb += exposed * max(entrance - material.color.rgb, vec3(0.0));
+            material.color.a *= originalGreen / max(material.color.g, 0.001);
+        }
+        // Cosine-weighted solid angle of the moving body, legs, head and hair.
+        // Only the indirect part of the baked receiver light is attenuated.
+        vec3 normal = normalize(material.worldNormal);
+        float coverage = 0.0;
+        for (int i = 0; i < 4; i++) {
+            coverage += obscuredHemisphere(world, normal, materialParams.ambientVolumes[i]);
+        }
+        float response = 1.0 - .80 * abs(normal.y) + .24 * max(normal.z, 0.0);
+        float ao = materialParams.groundOcclusion / .18 * (1.0 - floorBlend);
+        float absorbed = min(.39, coverage * response) * ao
+                * (materialParams.strength / .90) * (1.0 - material.color.a);
+        material.color.rgb *= vec3(1.0) - absorbed * vec3(1.035, 1.0, .955);
+        material.color.a = min(1.0, material.color.a / max(.01, 1.0 - absorbed));
+        highp vec4 receiver = vec4(world, 1.0);
+        material.shadowCoord.xy = vec2(dot(receiver, materialParams.projectionU),
+                dot(receiver, materialParams.projectionV));
+        material.shadowCoord.zw = vec2(world.y, floorBit);
+    }
+}
+
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        vec4 paint = getColor();
+        material.baseColor = vec4(paint.rgb, 1.0);
+        highp vec2 uv = variable_shadowCoord.xy;
+        float floorBit = variable_shadowCoord.w;
+        float floorBlend = variable_floorUv.z;
+        if (floorBlend > .001) {
+            vec4 transmission = texture(materialParams_floorLight, variable_floorUv.xy);
+            vec3 shaded = mix(vec3(transmission.a), transmission.rgb, saturate(materialParams.groundOcclusion / .18));
+            material.baseColor.rgb *= mix(vec3(1.0), shaded, floorBlend * saturate(materialParams.strength / .90));
+            if (floorBlend > .999) return;
+        }
+        if ((paint.a == 0.0 && floorBit * materialParams.groundOcclusion == 0.0) || materialParams.strength == 0.0 ||
+                any(lessThan(uv, materialParams.shadowBounds.xy)) ||
+                any(greaterThan(uv, materialParams.shadowBounds.zw))) {
+            return;
+        }
+        vec4 around = textureLod(materialParams_silhouette, uv, 2.75);
+        if (around.r + floorBit * around.a < 0.001) return;
+        // Filter heights along with occupancy, then divide out coverage at silhouette edges.
+        float height = mix(around.b, around.r - around.g, floorBit)
+                * materialParams.heightRange / max(around.r, 0.00392);
+        float gap = max(0.0, height - variable_shadowCoord.z);
+        float lod = clamp(log2(1.0 + 4.6 * gap), 0.12, 3.0);
+        vec4 caster = textureLod(materialParams_silhouette, uv, lod);
+        float wallGap = materialParams.heightRange * caster.b / max(caster.r, 0.00392)
+                - variable_shadowCoord.z;
+        float visible = mix(smoothstep(-0.025, 0.055, wallGap), 1.0, floorBit);
+        float blocked = paint.a * materialParams.strength * caster.r * visible * (1.0 - floorBlend);
+        material.baseColor.rgb *= vec3(1.0) - vec3(1.08, 1.0, 0.90) * blocked;
+        if (floorBit * materialParams.groundOcclusion * around.a > 0.001) {
+            float contact = textureLod(materialParams_silhouette, uv, 0.4).a;
+            material.baseColor.rgb *= 1.0 - materialParams.groundOcclusion * contact * (1.0 - floorBlend);
+        }
+    }
+}

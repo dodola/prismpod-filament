@@ -1,0 +1,59 @@
+{
+  "sourcePackage": "channing.AniMate_0.14.3.0_x64",
+  "sourcePath": "animations/companion-idle-v1/",
+  "sourceManifestSha256": "6589c7a08ebbca5f0de69d61e2f02ccb229adbb6bd30273c211f5a2d5a3e8341",
+  "clips": [
+    {
+      "name": "PET DANCING 2",
+      "id": "dance_pet_dancing_2",
+      "file": "pet_dancing_2.vrma",
+      "sourcePath": "dance/pet_dancing_2.vrma",
+      "pose": "stand",
+      "musicProfile": {
+        "bpmCandidates": [90, 180],
+        "stretchRange": [0.85, 1.18],
+        "energy": 0.81,
+        "seamMaxDeg": 0
+      },
+      "weights": {
+        "DANCE": 20
+      },
+      "sha256": "6cbf582199ff877bc0d228b2cc9739f8904b964b7ba8a7cbcc13106b9146ee04"
+    },
+    {
+      "name": "PET DANCING 9",
+      "id": "dance_pet_dancing_9",
+      "file": "pet_dancing_9.vrma",
+      "sourcePath": "dance/pet_dancing_9.vrma",
+      "pose": "stand",
+      "musicProfile": {
+        "bpmCandidates": [113, 57],
+        "stretchRange": [0.85, 1.18],
+        "energy": 0.52,
+        "seamMaxDeg": 0
+      },
+      "weights": {
+        "DANCE": 20
+      },
+      "sha256": "48a3f69c692e0385c5f6af5612535884540fee701acb42f8b26dba16cadaa589"
+    },
+    {
+      "name": "PET DANCING 7",
+      "id": "dance_pet_dancing_7",
+      "file": "pet_dancing_7.vrma",
+      "sourcePath": "dance/pet_dancing_7.vrma",
+      "pose": "stand",
+      "musicProfile": {
+        "bpmCandidates": [160, 80],
+        "stretchRange": [0.85, 1.18],
+        "energy": 0.23,
+        "seamMaxDeg": 46.3
+      },
+      "weights": {
+        "DANCE": 20,
+        "SWAY": 1
+      },
+      "sha256": "9a88058c6a0141908ca6bcbf16e4c8e22cf4f73df371e108bc41c48abb1c228a"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "installed": {
+    "installedApkSHA256": "6784b038f8604055d354debc3e4f2ce65af2b093d9e59bcb27faca8eaf18a634",
+    "version": "2.11.9",
+    "code": 28,
+    "device": "ThinkView Smart",
+    "physicalSize": "Physical size: 800x1280",
+    "actor": "Raki Kazuki",
+    "motion": "PET DANCING 2",
+    "foreground": true,
+    "view": "front",
+    "cameraActive": false,
+    "ao": true,
+    "aa": "2× MSAA",
+    "controls": "closed"
+  },
+  "motion": "PET DANCING 2",
+  "measurement": "1 - linear display luminance(receiver with animated shadow) / linear display luminance(empty). Equal-area world-space grid on the unobstructed floor. The corner is x > .16, -.50 < z < .65 inside that grid.",
+  "posedFrames": [
+    {
+      "animationSeconds": 0.56,
+      "joints": 107,
+      "reference": "Cycles, independently rendered with the original textured geometry in the captured joint pose",
+      "floorMeanAbsoluteErrorPercentagePoints": 2.92,
+      "spatialPearson": 0.935,
+      "rightRearLossPercent": {
+        "device": 17.66,
+        "design": 17.34,
+        "previous": 7.35
+      },
+      "contactCentresPixels": [
+        [
+          339.31,
+          1137.08
+        ],
+        [
+          436.02,
+          1136.95
+        ]
+      ],
+      "previousFloorMeanAbsoluteErrorPercentagePoints": 6.86
+    },
+    {
+      "animationSeconds": 0.98,
+      "joints": 107,
+      "reference": "Cycles, independently rendered with the original textured geometry in the captured joint pose",
+      "floorMeanAbsoluteErrorPercentagePoints": 4.48,
+      "spatialPearson": 0.9295,
+      "rightRearLossPercent": {
+        "device": 19.68,
+        "design": 17.52
+      },
+      "contactCentresPixels": [
+        [
+          355.28,
+          1131.63
+        ],
+        [
+          449.3,
+          1131.74
+        ]
+      ]
+    }
+  ],
+  "poseDifferenceSpatialPearson": 0.7422,
+  "contactCentreTravelPixels": [
+    16.87,
+    14.27
+  ],
+  "pacing": {
+    "presentedFPS": 25.409,
+    "shadowUpdatesPerSecond": 25.44,
+    "earlierPrototypePresentedFPS": 25.401,
+    "earlierPrototypeShadowUpdatesPerSecond": 12.62,
+    "separateSurfaceFlingerSample": {
+      "layer": "10ac73b SurfaceView[com.prismpod.filament/com.prismpod.filament.MainActivity](BLAST)#6523",
+      "presentCount": 391,
+      "refreshPeriodMS": 16.6667,
+      "presentRateFPS": 25.409,
+      "intervalP50MS": 33.421,
+      "intervalP95MS": 50.131,
+      "intervalP99MS": 50.135,
+      "intervalCountsByRefresh": {
+        "3": 139,
+        "2": 252
+      },
+      "bufferReadyToPresentMS": {
+        "samples": 391,
+        "p50": 71.697,
+        "p95": 74.002
+      }
+    },
+    "rendererWindows": [
+      {
+        "fps": 25.44,
+        "poseMs": 10.17,
+        "floorJobs": 153.0,
+        "floorLastMs": 15.71,
+        "span": 6.01
+      },
+      {
+        "fps": 25.43,
+        "poseMs": 10.21,
+        "floorJobs": 153.0,
+        "floorLastMs": 14.76,
+        "span": 6.02
+      }
+    ]
+  },
+  "recording": {
+    "decodedFrames": 56,
+    "fractionOfAdjacentHeelRegionChangesOver0.35Of255": 0.982,
+    "viewport": [
+      800,
+      1280
+    ],
+    "encoded": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "width": 480,
+          "height": 768,
+          "nb_frames": "56",
+          "side_data_list": [
+            {}
+          ]
+        }
+      ],
+      "format": {
+        "duration": "5.551000"
+      }
+    },
+    "rateFromCaptureTimestamps": 9.78,
+    "source": "Timestamped native SurfaceView PixelCopy, compressed after capture",
+    "cameraActive": false
+  }
+}

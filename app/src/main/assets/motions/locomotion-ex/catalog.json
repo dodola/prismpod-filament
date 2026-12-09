@@ -1,0 +1,26 @@
+{
+  "source": "LocomotionEX v1.0 / Rabbit Luvit",
+  "unityVersion": "6000.6.3f1",
+  "clips": [
+    {
+      "name": "低蹲",
+      "file": "locomotion_ex_crouch_011.vrma",
+      "sourceClip": "LocomoEX_Crouching_011.anim",
+      "sourceSha256": "58f33e64f697c6d4cfc1e1a39eb32385a8f796abb791af9694d60abdb0bb0b5e",
+      "sha256": "21db9bdbe90185571e0bac3b9598e657b291b7c786b3e2a1ffce888914db8956",
+      "weights": {
+        "CROUCH": 1
+      }
+    },
+    {
+      "name": "撑肘侧卧",
+      "file": "locomotion_ex_prone_011.vrma",
+      "sourceClip": "LocomoEX_Prone_011.anim",
+      "sourceSha256": "d64f6b118d569e8dda2cacc686923501c5d35fac479ccd2264771a6628073a59",
+      "sha256": "4394fb6bc0064b5e35a7f4d8c0afad8f8abdc73038b5b6669bd1756fca63a57e",
+      "weights": {
+        "FLOOR": 1
+      }
+    }
+  ]
+}

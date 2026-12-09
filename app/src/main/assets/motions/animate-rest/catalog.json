@@ -1,0 +1,18 @@
+{
+  "sourcePackage": "channing.AniMate_0.14.3.0_x64",
+  "sourcePath": "animations/companion-idle-v1/",
+  "sourceManifestSha256": "6589c7a08ebbca5f0de69d61e2f02ccb229adbb6bd30273c211f5a2d5a3e8341",
+  "clips": [
+    {
+      "name": "侧躺翻身睡眠",
+      "id": "sleep_sleep_loop_side_turn_01",
+      "file": "sleep_loop_side_turn_01.vrma",
+      "sourcePath": "sleep/sleep_loop_side_turn_01.vrma",
+      "pose": "sleep",
+      "weights": {
+        "SLEEP": 100
+      },
+      "sha256": "31c099bec18924caa3a8156aca4c86022e7793ce14605880856e6bff8b923fa4"
+    }
+  ]
+}

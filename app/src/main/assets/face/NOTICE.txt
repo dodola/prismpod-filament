@@ -1,0 +1,14 @@
+Face tracking uses Google MediaPipe Tasks Vision 1.2.3 and
+Google's BlazeFace Short-Range Face Detector (float16, version 1).
+MediaPipe and the model are available under the Apache License, Version 2.0.
+The model is distributed without changes.
+
+MediaPipe source:
+https://github.com/google-ai-edge/mediapipe
+
+Model:
+https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite
+SHA-256: b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f
+
+Model card:
+https://huggingface.co/litert-community/MediaPipe-FaceDetector-BlazeFace-Short-Range

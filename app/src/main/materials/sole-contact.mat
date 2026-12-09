@@ -1,0 +1,35 @@
+material {
+    name : SoleContact,
+    shadingModel : unlit,
+    blending : transparent,
+    depthWrite : false,
+    variables : [ patchCoord ],
+    parameters : [
+        { type : float3, name : support }
+    ]
+}
+
+vertex {
+    void materialVertex(inout MaterialVertexInputs material) {
+        material.patchCoord.xy = getPosition().xz;
+    }
+}
+
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        vec2 p = variable_patchCoord.xy;
+        vec2 weight = materialParams.support.xy;
+        float span = materialParams.support.z;
+        vec2 heel = vec2(p.x, p.y + span * 0.37) / mix(vec2(0.220, 0.205), vec2(0.155, 0.155), weight.x);
+        vec2 toe = vec2(p.x, p.y - span * 0.35) / mix(vec2(0.255, 0.240), vec2(0.186, 0.167), weight.y);
+        float rear = 0.85 * weight.x * weight.x * exp2(-dot(heel, heel));
+        float front = 0.82 * weight.y * weight.y * exp2(-dot(toe, toe));
+        float arch = 0.15 * min(weight.x, weight.y) * exp2(-dot(p * vec2(4.4, 3.4), p * vec2(4.4, 3.4)));
+        float edge = 1.0 - smoothstep(0.38, 0.50, max(abs(p.x), abs(p.y)));
+        float opacity = 0.87 * (1.0 - (1.0 - rear) * (1.0 - front) * (1.0 - arch)) * edge;
+        if (opacity < 0.004) discard;
+        // Attenuate the existing floor light without painting over dark sole edges.
+        material.baseColor = vec4(0.0, 0.0, 0.0, opacity);
+    }
+}

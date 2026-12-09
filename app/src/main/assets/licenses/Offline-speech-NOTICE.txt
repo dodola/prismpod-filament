@@ -1,0 +1,13 @@
+Prism Pod uses sherpa-onnx 1.12.39, with the official static ONNX Runtime
+Android build limited to arm64-v8a. The Apache License 2.0 is included
+in Sherpa-onnx-1.12.39-LICENSE.txt.
+https://github.com/k2-fsa/sherpa-onnx/tree/v1.12.39
+
+Mandarin ASR uses the Apache-2.0 streaming Zipformer Chinese 14M model,
+with its encoder, decoder and joiner in the upstream int8 format.
+https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23
+
+Mandarin TTS uses the sherpa-onnx VITS model trained by icefall on AISHELL-3.
+AISHELL-3 is published under the Apache License 2.0.
+https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html
+https://www.openslr.org/93/

@@ -1,0 +1,57 @@
+{
+  "sourcePackage": "channing.AniMate_0.14.3.0_x64",
+  "sourcePath": "animations/companion-idle-v1/stand/base",
+  "sourceRole": "PET_IDLE_BASE",
+  "sourceManifestSha256": "6589c7a08ebbca5f0de69d61e2f02ccb229adbb6bd30273c211f5a2d5a3e8341",
+  "clips": [
+    {
+      "name": "安静前后轻晃",
+      "id": "stand_base_stand_base_quiet_sway_01",
+      "file": "stand_base_quiet_sway_01.vrma",
+      "weight": 100,
+      "sha256": "34dd6786f54ae00a43216c1988665683d748e7b84bb64882d199a404685cd79b"
+    },
+    {
+      "name": "左右重心呼吸",
+      "id": "stand_base_stand_base_weight_shift_02",
+      "file": "stand_base_weight_shift_02.vrma",
+      "weight": 100,
+      "sha256": "9633b2142a01c3540b2e34f64f332d4aa3eef6868e56703901a4035b03acff21"
+    },
+    {
+      "name": "低头轻捏衣扣",
+      "id": "stand_base_stand_base_button_fidget_03",
+      "file": "stand_base_button_fidget_03.vrma",
+      "weight": 45,
+      "sha256": "374a9adccf43d0ceb0912dcf0f7762098479ccf89f9b72f942a4f134c8420b05"
+    },
+    {
+      "name": "慢速颈部放松",
+      "id": "stand_base_stand_base_slow_neck_relax_04",
+      "file": "stand_base_slow_neck_relax_04.vrma",
+      "weight": 35,
+      "sha256": "c95ec91a7d532b1f0f33ee82181ff044b7d6b952b6975d3c52a519c0c3c23cfd"
+    },
+    {
+      "name": "歪头七字手轻晃",
+      "id": "stand_base_stand_base_cute_pose_05",
+      "file": "stand_base_cute_pose_05.vrma",
+      "weight": 100,
+      "sha256": "12be9f1992b965ec819afe0e04d21a5774aa25dd4056f09ed32b1fef8ce3359f"
+    },
+    {
+      "name": "并足微低头轻晃",
+      "id": "stand_base_stand_base_shy_sway_06",
+      "file": "stand_base_shy_sway_06.vrma",
+      "weight": 100,
+      "sha256": "9ca5d08044a557726f5022faac921a8a9a1a451e881fdcf486e6dd5d8aabe6cb"
+    },
+    {
+      "name": "孩童式发呆环顾",
+      "id": "stand_base_stand_base_daydream_07",
+      "file": "stand_base_daydream_07.vrma",
+      "weight": 100,
+      "sha256": "2bc90bbc639611716ea91cde34dccf3e0d7578f9ee43520dd1a59b79b00a2cc1"
+    }
+  ]
+}
